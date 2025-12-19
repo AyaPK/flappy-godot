@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4ea1tpnleuia"]
+
+[ext_resource type="Script" uid="uid://cs43cdq3un1qp" path="res://godot.gd" id="1_irqna"]
+[ext_resource type="Texture2D" uid="uid://dha38730hkcd8" path="res://bird.png" id="2_irqna"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aocq0"]
+size = Vector2(54, 41)
+
+[node name="godot" type="CharacterBody2D"]
+script = ExtResource("1_irqna")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(3, 3)
+texture = ExtResource("2_irqna")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, -0.5)
+shape = SubResource("RectangleShape2D_aocq0")

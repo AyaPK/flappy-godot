@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://cvwvn12xosfmn"]
+
+[ext_resource type="Script" uid="uid://n5ob0c5d1nnp" path="res://pipes.gd" id="1_l4tgv"]
+[ext_resource type="Texture2D" uid="uid://b5x2ho54b3rqt" path="res://pipe_top.png" id="1_r1kwc"]
+[ext_resource type="Texture2D" uid="uid://ditwu0v33bl05" path="res://pipe_bottom.png" id="2_og227"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4tgv"]
+size = Vector2(96, 1920)
+
+[node name="Pipes" type="Node2D"]
+script = ExtResource("1_l4tgv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1055)
+scale = Vector2(3, 3)
+texture = ExtResource("1_r1kwc")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D"]
+position = Vector2(0, 354.33334)
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+position = Vector2(0, -1063)
+shape = SubResource("RectangleShape2D_l4tgv")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, 1016)
+scale = Vector2(3, 3)
+texture = ExtResource("2_og227")
+
+[node name="Area2D2" type="Area2D" parent="Sprite2D2"]
+position = Vector2(0, -341.33334)
+scale = Vector2(0.33333334, 0.33333334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/Area2D2"]
+position = Vector2(0, 1024)
+shape = SubResource("RectangleShape2D_l4tgv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(64, 0)
+
+[connection signal="body_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Sprite2D2/Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

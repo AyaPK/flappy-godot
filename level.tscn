@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://bvwofd7j2cmmn"]
+
+[ext_resource type="Script" uid="uid://dut47blere7ij" path="res://level.gd" id="1_0b4ue"]
+[ext_resource type="Texture2D" uid="uid://b8lro3s8mk08m" path="res://bg.png" id="1_oi3di"]
+[ext_resource type="PackedScene" uid="uid://c4ea1tpnleuia" path="res://godot.tscn" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://d7gl0luguqny" path="res://icon.svg" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://cvwvn12xosfmn" path="res://pipes.tscn" id="5_f2txt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oi3di"]
+size = Vector2(375, 638)
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_0b4ue")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_top = -1.0
+offset_right = 360.0
+offset_bottom = 639.0
+texture = ExtResource("1_oi3di")
+
+[node name="godot" parent="." groups=["player"] instance=ExtResource("1_u52ul")]
+position = Vector2(157, 159)
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-20, -20)
+scale = Vector2(3.171875, 5.296875)
+texture_normal = ExtResource("2_vonw3")
+action = "jump"
+
+[node name="screenarea" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="screenarea"]
+position = Vector2(177.5, 320)
+shape = SubResource("RectangleShape2D_oi3di")
+
+[node name="Pipes" parent="." instance=ExtResource("5_f2txt")]
+position = Vector2(820, 318)
+
+[node name="Pipes2" parent="." instance=ExtResource("5_f2txt")]
+position = Vector2(466, 318)
+
+[connection signal="body_exited" from="screenarea" to="." method="_on_screenarea_body_exited"]
