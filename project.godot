@@ -13,7 +13,7 @@ config_version=5
 config/name="flappy-godot"
 run/main_scene="res://level.tscn"
 config/features=PackedStringArray("4.5", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://dha38730hkcd8"
 
 [autoload]
 
