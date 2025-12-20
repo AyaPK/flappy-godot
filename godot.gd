@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		sprite.rotation = UP_ROTATION
 
-	move_and_slide()
+	move_and_slide ()
 
 	if velocity.y > 0.0:
 		sprite.rotation = lerp(
@@ -34,4 +34,8 @@ func _on_screen_mouse_entered() -> void:
 	pass
 
 func die() -> void:
-	get_tree().change_scene_to_file("res://level.tscn")
+	call_deferred("reset_level")
+
+func reset_level() -> void:
+	if get_tree():
+		get_tree().change_scene_to_file("res://level.tscn")

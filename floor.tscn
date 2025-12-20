@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://mqppjg50l7ay"]
+
+[ext_resource type="Script" uid="uid://ca7vaydihtusn" path="res://floor.gd" id="1_cgngl"]
+[ext_resource type="Texture2D" uid="uid://boo26afj0gn1t" path="res://floor.png" id="1_oj3tl"]
+
+[node name="Floor" type="Node2D"]
+script = ExtResource("1_cgngl")
+
+[node name="FloorSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_oj3tl")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(360, 0)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
