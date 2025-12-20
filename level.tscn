@@ -1,31 +1,75 @@
-[gd_scene load_steps=16 format=3 uid="uid://bvwofd7j2cmmn"]
+[gd_scene load_steps=17 format=3 uid="uid://bvwofd7j2cmmn"]
 
 [ext_resource type="Script" uid="uid://dut47blere7ij" path="res://level.gd" id="1_0b4ue"]
 [ext_resource type="Texture2D" uid="uid://b8lro3s8mk08m" path="res://bg.png" id="1_oi3di"]
 [ext_resource type="PackedScene" uid="uid://c4ea1tpnleuia" path="res://godot.tscn" id="1_u52ul"]
+[ext_resource type="FontFile" uid="uid://dy8qaxfw2sx3r" path="res://m5x7.ttf" id="2_2orkt"]
 [ext_resource type="Texture2D" uid="uid://d7gl0luguqny" path="res://icon.svg" id="2_vonw3"]
-[ext_resource type="Shader" uid="uid://ccomgnogribun" path="res://city2.gdshader" id="3_2orkt"]
 [ext_resource type="Texture2D" uid="uid://l4h6jr4fokog" path="res://bg2.png" id="3_8cye3"]
 [ext_resource type="Shader" uid="uid://dgo0fn8rnbcfo" path="res://city.gdshader" id="3_km5ld"]
 [ext_resource type="PackedScene" uid="uid://cvwvn12xosfmn" path="res://pipes.tscn" id="5_f2txt"]
-[ext_resource type="Shader" uid="uid://cfywlyxpp1jm1" path="res://floor.gdshader" id="5_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://boo26afj0gn1t" path="res://floor.png" id="5_km5ld"]
+[ext_resource type="Script" uid="uid://b7fakkup6ercq" path="res://bg.gd" id="7_aicyk"]
 [ext_resource type="Texture2D" uid="uid://bvqnad44mdo74" path="res://bgcity.png" id="7_n6hdu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2orkt"]
-shader = ExtResource("3_2orkt")
+shader = ExtResource("3_km5ld")
+shader_parameter/scroll = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i2t4f"]
 shader = ExtResource("3_km5ld")
+shader_parameter/scroll = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8cye3"]
-shader = ExtResource("5_i2t4f")
+shader = ExtResource("3_km5ld")
+shader_parameter/scroll = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oi3di"]
-size = Vector2(375, 545)
+size = Vector2(375, 532)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cye3"]
+size = Vector2(426, 20)
 
 [node name="MainGame" type="Node2D"]
 script = ExtResource("1_0b4ue")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Score_label" type="RichTextLabel" parent="CanvasLayer"]
+offset_right = 145.0
+offset_bottom = 59.0
+theme_override_constants/outline_size = 14
+theme_override_fonts/normal_font = ExtResource("2_2orkt")
+theme_override_font_sizes/normal_font_size = 50
+text = " Score:"
+
+[node name="Score_amount" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 104.0
+offset_right = 249.0
+offset_bottom = 59.0
+theme_override_constants/outline_size = 14
+theme_override_fonts/normal_font = ExtResource("2_2orkt")
+theme_override_font_sizes/normal_font_size = 50
+text = " 0
+"
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.48387
+offset_top = -28.0
+offset_right = 79.48387
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_2orkt")
+theme_override_font_sizes/font_size = 34
+text = "Play Again"
 
 [node name="BG" type="TextureRect" parent="."]
 offset_top = -1.0
@@ -38,10 +82,12 @@ modulate = Color(0.13725491, 0.13725491, 0.13725491, 0.53333336)
 texture_repeat = 2
 material = SubResource("ShaderMaterial_2orkt")
 offset_left = -20.0
-offset_top = -429.0
-offset_right = 818.0
-offset_bottom = 372.0
+offset_top = -413.0
+offset_right = 791.0
+offset_bottom = 388.0
 texture = ExtResource("3_8cye3")
+script = ExtResource("7_aicyk")
+speed = 0.02
 
 [node name="City" type="TextureRect" parent="."]
 modulate = Color(0.46229059, 0.46229059, 0.46229059, 1)
@@ -54,6 +100,7 @@ offset_bottom = 912.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_n6hdu")
 stretch_mode = 1
+script = ExtResource("7_aicyk")
 
 [node name="Pipes" parent="." instance=ExtResource("5_f2txt")]
 position = Vector2(820, 318)
@@ -64,11 +111,13 @@ position = Vector2(466, 318)
 [node name="Floor" type="TextureRect" parent="."]
 texture_repeat = 2
 material = SubResource("ShaderMaterial_8cye3")
-offset_left = -32.0
+offset_left = -168.0
 offset_top = 591.0
-offset_right = 688.0
+offset_right = 552.0
 offset_bottom = 641.0
 texture = ExtResource("5_km5ld")
+script = ExtResource("7_aicyk")
+speed = 0.165
 
 [node name="godot" parent="." groups=["player"] instance=ExtResource("1_u52ul")]
 position = Vector2(157, 159)
@@ -81,9 +130,17 @@ texture_normal = ExtResource("2_vonw3")
 action = "jump"
 
 [node name="screenarea" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="screenarea"]
-position = Vector2(177.5, 273.5)
+position = Vector2(177.5, 283)
 shape = SubResource("RectangleShape2D_oi3di")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(175, 605)
+shape = SubResource("RectangleShape2D_8cye3")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
 [connection signal="body_exited" from="screenarea" to="." method="_on_screenarea_body_exited"]

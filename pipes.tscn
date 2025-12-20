@@ -1,11 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://cvwvn12xosfmn"]
+[gd_scene load_steps=7 format=3 uid="uid://cvwvn12xosfmn"]
 
 [ext_resource type="Script" uid="uid://n5ob0c5d1nnp" path="res://pipes.gd" id="1_l4tgv"]
 [ext_resource type="Texture2D" uid="uid://b5x2ho54b3rqt" path="res://pipe_top.png" id="1_r1kwc"]
 [ext_resource type="Texture2D" uid="uid://ditwu0v33bl05" path="res://pipe_bottom.png" id="2_og227"]
+[ext_resource type="AudioStream" uid="uid://dha16iqjl3qer" path="res://assets/points.wav" id="4_nq3k0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l4tgv"]
 size = Vector2(96, 1920)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nq3k0"]
+size = Vector2(27, 238)
 
 [node name="Pipes" type="Node2D"]
 script = ExtResource("1_l4tgv")
@@ -39,6 +43,16 @@ shape = SubResource("RectangleShape2D_l4tgv")
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(64, 0)
 
+[node name="PointGain" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PointGain"]
+position = Vector2(61.5, -20)
+shape = SubResource("RectangleShape2D_nq3k0")
+
+[node name="PointSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_nq3k0")
+
 [connection signal="body_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Sprite2D2/Area2D2" to="." method="_on_area_2d_2_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="PointGain" to="." method="_on_point_gain_body_entered"]

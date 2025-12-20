@@ -1,0 +1,92 @@
+[gd_scene load_steps=16 format=3 uid="uid://bvwofd7j2cmmn"]
+
+[ext_resource type="Script" uid="uid://dut47blere7ij" path="res://level.gd" id="1_0b4ue"]
+[ext_resource type="Texture2D" uid="uid://b8lro3s8mk08m" path="res://bg.png" id="1_oi3di"]
+[ext_resource type="PackedScene" uid="uid://c4ea1tpnleuia" path="res://godot.tscn" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://d7gl0luguqny" path="res://icon.svg" id="2_vonw3"]
+[ext_resource type="Shader" uid="uid://ccomgnogribun" path="res://city2.gdshader" id="3_2orkt"]
+[ext_resource type="Texture2D" uid="uid://l4h6jr4fokog" path="res://bg2.png" id="3_8cye3"]
+[ext_resource type="Shader" uid="uid://dgo0fn8rnbcfo" path="res://city.gdshader" id="3_km5ld"]
+[ext_resource type="PackedScene" uid="uid://cvwvn12xosfmn" path="res://pipes.tscn" id="5_f2txt"]
+[ext_resource type="Shader" uid="uid://cfywlyxpp1jm1" path="res://floor.gdshader" id="5_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://boo26afj0gn1t" path="res://floor.png" id="5_km5ld"]
+[ext_resource type="Texture2D" uid="uid://bvqnad44mdo74" path="res://bgcity.png" id="7_n6hdu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2orkt"]
+shader = ExtResource("3_2orkt")
+shader_parameter/scroll_time = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2t4f"]
+shader = ExtResource("3_km5ld")
+shader_parameter/scroll_time = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cye3"]
+shader = ExtResource("5_i2t4f")
+shader_parameter/scroll_time = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oi3di"]
+size = Vector2(375, 545)
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_0b4ue")
+
+[node name="BG" type="TextureRect" parent="."]
+offset_top = -1.0
+offset_right = 360.0
+offset_bottom = 639.0
+texture = ExtResource("1_oi3di")
+
+[node name="City2" type="TextureRect" parent="."]
+modulate = Color(0.13725491, 0.13725491, 0.13725491, 0.53333336)
+texture_repeat = 2
+material = SubResource("ShaderMaterial_2orkt")
+offset_left = -20.0
+offset_top = -637.0
+offset_right = 556.0
+offset_bottom = 164.0
+texture = ExtResource("3_8cye3")
+
+[node name="City" type="TextureRect" parent="."]
+modulate = Color(0.46229059, 0.46229059, 0.46229059, 1)
+texture_repeat = 2
+material = SubResource("ShaderMaterial_i2t4f")
+offset_left = -18.0
+offset_top = 272.0
+offset_right = 796.0
+offset_bottom = 912.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_n6hdu")
+stretch_mode = 1
+
+[node name="Pipes" parent="." instance=ExtResource("5_f2txt")]
+position = Vector2(820, 318)
+
+[node name="Pipes2" parent="." instance=ExtResource("5_f2txt")]
+position = Vector2(466, 318)
+
+[node name="Floor" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_8cye3")
+offset_left = -32.0
+offset_top = 591.0
+offset_right = 688.0
+offset_bottom = 641.0
+texture = ExtResource("5_km5ld")
+
+[node name="godot" parent="." groups=["player"] instance=ExtResource("1_u52ul")]
+position = Vector2(157, 159)
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-20, -20)
+scale = Vector2(3.171875, 5.296875)
+texture_normal = ExtResource("2_vonw3")
+action = "jump"
+
+[node name="screenarea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="screenarea"]
+position = Vector2(177.5, 289.5)
+shape = SubResource("RectangleShape2D_oi3di")
+
+[connection signal="body_exited" from="screenarea" to="." method="_on_screenarea_body_exited"]

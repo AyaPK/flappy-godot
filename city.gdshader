@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
-void vertex() {
-	UV.x += TIME * .2;
+uniform float scroll = 0.0;
 
+void vertex() {
+    UV.x += scroll;
 }
